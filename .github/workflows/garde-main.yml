@@ -1,0 +1,20 @@
+# Contrôle de main (lot 3, 03/12/2026). Compte gratuit : pas de protection technique de main sur un dépôt
+# privé. Ce contrôle échoue (et GitHub envoie un courriel) si un commit arrive sur main sans PR fusionnée.
+name: garde-main
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  via-pr:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Le commit vient-il d'une PR fusionnée ?
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/pulls" --jq '[.[] | select(.merged_at != null)] | length')
+          echo "PR fusionnées liées à ${{ github.sha }} : $n"
+          [ "$n" -gt 0 ] || { echo "::error::Commit arrivé sur main sans PR fusionnée"; exit 1; }

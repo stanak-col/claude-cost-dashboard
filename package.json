@@ -1,0 +1,32 @@
+{
+  "name": "dashboard-claude",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dashboard local de coût des conversations Claude Code et Cowork",
+  "scripts": {
+    "scan": "tsx src/scan/cli.ts scan",
+    "watch": "tsx src/scan/cli.ts watch",
+    "validate": "tsx src/scan/cli.ts validate",
+    "stats": "tsx src/scan/cli.ts stats",
+    "dev": "vite --config web/vite.config.ts",
+    "build": "vite build --config web/vite.config.ts",
+    "typecheck": "tsc --noEmit",
+    "export": "tsx src/scan/cli.ts export"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.15.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "chokidar": "^4.0.3",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}

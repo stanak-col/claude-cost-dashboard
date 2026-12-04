@@ -1,0 +1,283 @@
+/*
+ * Jetons de couleur : palette catégorielle validée par scripts/validate_palette.js
+ * (tous les contrôles passent en clair comme en sombre). Les rôles sont nommés,
+ * jamais les hex, pour que la bascule de thème se joue en un seul endroit.
+ */
+:root {
+  color-scheme: light;
+  --surface-1: #fcfcfb;
+  --plane: #f9f9f7;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.1);
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --series-8: #e34948;
+  --seq-400: #3987e5;
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-critical: #d03b3b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --surface-1: #1a1a19;
+    --plane: #0d0d0d;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #898781;
+    --grid: #2c2c2a;
+    --axis: #383835;
+    --border: rgba(255, 255, 255, 0.1);
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --series-4: #c98500;
+    --series-5: #d55181;
+    --series-8: #e66767;
+    --seq-400: #3987e5;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --surface-1: #1a1a19;
+  --plane: #0d0d0d;
+  --text-primary: #ffffff;
+  --text-secondary: #c3c2b7;
+  --text-muted: #898781;
+  --grid: #2c2c2a;
+  --axis: #383835;
+  --border: rgba(255, 255, 255, 0.1);
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --series-5: #d55181;
+  --series-8: #e66767;
+  --seq-400: #3987e5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--plane);
+  color: var(--text-primary);
+  font: 14px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.app { max-width: 1180px; margin: 0 auto; padding: 28px 24px 64px; }
+
+header.masthead { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 4px; }
+header.masthead h1 { font-size: 20px; font-weight: 650; margin: 0; letter-spacing: -0.01em; }
+header.masthead .meta { color: var(--text-muted); font-size: 13px; }
+
+nav.tabs { display: flex; gap: 2px; margin: 22px 0 24px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+nav.tabs button {
+  appearance: none; background: none; border: none; cursor: pointer;
+  padding: 9px 14px; font: inherit; color: var(--text-secondary);
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+nav.tabs button:hover { color: var(--text-primary); }
+nav.tabs button[aria-current='true'] { color: var(--text-primary); border-bottom-color: var(--series-1); font-weight: 600; }
+
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+.card > h2 { font-size: 14px; font-weight: 620; margin: 0 0 2px; }
+.card > p.sub { color: var(--text-muted); font-size: 12.5px; margin: 0 0 16px; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.tile .label { color: var(--text-muted); font-size: 12px; text-transform: none; }
+.tile .value { font-size: 25px; font-weight: 600; letter-spacing: -0.02em; margin-top: 4px; }
+.tile .secondary {
+  color: var(--text-secondary); font-size: 13px; margin-top: 1px;
+  font-variant-numeric: tabular-nums;
+}
+.tile .note { color: var(--text-secondary); font-size: 12px; margin-top: 3px; }
+
+.legend { display: flex; gap: 16px; flex-wrap: wrap; margin: 0 0 12px; padding: 0; list-style: none; }
+.legend li { display: flex; align-items: center; gap: 7px; color: var(--text-secondary); font-size: 12.5px; }
+.legend .swatch { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+
+/* Un tableau large défile dans son propre cadre ; la page, jamais. */
+.table-wrap { overflow-x: auto; margin: 0 -4px; padding: 0 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); }
+th { color: var(--text-muted); font-weight: 550; font-size: 12px; white-space: nowrap; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tbody tr:hover { background: color-mix(in srgb, var(--series-1) 6%, transparent); }
+td .trunc { display: block; max-width: 380px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.tooltip {
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px;
+  padding: 9px 11px; font-size: 12.5px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+.tooltip .t-title { font-weight: 600; margin-bottom: 5px; color: var(--text-primary); }
+.tooltip .t-row { display: flex; justify-content: space-between; gap: 18px; color: var(--text-secondary); }
+.tooltip .t-row .v { font-variant-numeric: tabular-nums; color: var(--text-primary); white-space: nowrap; }
+.tooltip .t-tokens { color: var(--text-muted); font-style: normal; margin-left: 8px; }
+.tooltip .t-total { border-top: 1px solid var(--border); margin-top: 5px; padding-top: 5px; font-weight: 600; }
+
+.bar-row { display: grid; grid-template-columns: 200px 1fr 158px; gap: 12px; align-items: center; margin-bottom: 7px; }
+.bar-row .name { color: var(--text-secondary); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* `display: block` n'est pas décoratif ici : ces deux éléments sont des <span>,
+   et sur un élément inline ni la hauteur ni la largeur ne s'appliquent — le
+   remplissage resterait invisible. */
+.bar-row .track {
+  display: block; background: color-mix(in srgb, var(--text-muted) 14%, transparent);
+  border-radius: 4px; height: 16px; overflow: hidden;
+}
+.bar-row .fill { display: block; height: 100%; border-radius: 4px; background: var(--seq-400); }
+.bar-row .val { text-align: right; font-variant-numeric: tabular-nums; font-size: 12.5px; white-space: nowrap; }
+.bar-row .val-second { color: var(--text-muted); font-style: normal; margin-left: 8px; }
+
+.pill {
+  display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11.5px;
+  border: 1px solid var(--border); color: var(--text-secondary); white-space: nowrap;
+}
+.pill-live { color: var(--series-1); border-color: color-mix(in srgb, var(--series-1) 45%, transparent); }
+.pill-warn { color: var(--status-critical); border-color: color-mix(in srgb, var(--status-critical) 45%, transparent); }
+
+.warn { color: var(--status-critical); }
+.good { color: var(--status-good); }
+.empty { color: var(--text-muted); padding: 40px 0; text-align: center; }
+.controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+.controls select, .controls input {
+  font: inherit; padding: 5px 9px; border-radius: 7px;
+  border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary);
+}
+
+/* --- Sélecteur de période ------------------------------------------------ */
+
+.range { position: relative; margin-left: auto; }
+
+.range-trigger {
+  appearance: none; cursor: pointer; font: inherit;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 12px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary);
+}
+.range-trigger:hover { border-color: color-mix(in srgb, var(--text-muted) 45%, transparent); }
+.range-icon { color: var(--text-muted); font-size: 10px; }
+
+.range-pop {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 20;
+  min-width: 252px; padding: 6px;
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
+}
+
+.range-presets { list-style: none; margin: 0; padding: 0; }
+.range-presets button {
+  appearance: none; width: 100%; cursor: pointer; font: inherit; text-align: left;
+  display: flex; align-items: center; gap: 4px;
+  padding: 7px 9px; border: none; border-radius: 7px;
+  background: none; color: var(--text-primary);
+}
+.range-presets button:hover { background: color-mix(in srgb, var(--text-muted) 12%, transparent); }
+.range-presets .check { width: 18px; font-weight: 700; color: var(--series-1); }
+
+.range-footer { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 6px; }
+.range-link {
+  appearance: none; cursor: pointer; font: inherit; width: 100%; text-align: left;
+  padding: 7px 9px; border: none; border-radius: 7px; background: none; color: var(--text-secondary);
+}
+.range-link:hover { background: color-mix(in srgb, var(--text-muted) 12%, transparent); color: var(--text-primary); }
+
+.calendar { padding: 4px 6px 2px; }
+.calendar-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.calendar-head span { font-size: 13px; font-weight: 600; }
+.calendar-head button {
+  appearance: none; cursor: pointer; border: none; background: none; font-size: 16px; line-height: 1;
+  color: var(--text-secondary); padding: 2px 8px; border-radius: 6px;
+}
+.calendar-head button:hover { background: color-mix(in srgb, var(--text-muted) 14%, transparent); color: var(--text-primary); }
+
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.calendar-grid .weekday {
+  text-align: center; font-size: 10.5px; color: var(--text-muted); padding-bottom: 3px;
+}
+.calendar-grid .day {
+  appearance: none; cursor: pointer; font: inherit; font-size: 12px;
+  position: relative; padding: 5px 0; border: none; border-radius: 6px;
+  background: none; color: var(--text-primary); font-variant-numeric: tabular-nums;
+}
+.calendar-grid .day:hover { background: color-mix(in srgb, var(--series-1) 22%, transparent); }
+/* Un point sous les jours porteurs d'activité : on choisit une période en
+   sachant où il y a quelque chose à voir. */
+.calendar-grid .day-active::after {
+  content: ''; position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%);
+  width: 3px; height: 3px; border-radius: 50%; background: var(--series-1);
+}
+.calendar-grid .day-selected { background: color-mix(in srgb, var(--series-1) 20%, transparent); }
+.calendar-grid .day-edge { background: var(--series-1); color: #fff; font-weight: 600; }
+.calendar-grid .day-edge::after { background: #fff; }
+.calendar-grid .day-outside { color: var(--text-muted); opacity: 0.45; }
+.calendar-hint { color: var(--text-muted); font-size: 11.5px; margin: 9px 2px 2px; }
+
+/* --- Vue Aujourd'hui ----------------------------------------------------- */
+
+.delta-up { color: var(--status-critical); }
+.delta-down { color: var(--status-good); }
+.today-empty {
+  display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  color: var(--text-secondary); font-size: 13px;
+}
+
+/* --- Tableaux de données ------------------------------------------------- */
+
+.dt-controls {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
+}
+.dt-search, .dt-controls select {
+  font: inherit; padding: 5px 9px; border-radius: 7px;
+  border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary);
+}
+.dt-search { min-width: 190px; }
+.dt-search:focus, .dt-controls select:focus {
+  outline: 2px solid color-mix(in srgb, var(--series-1) 55%, transparent); outline-offset: 1px;
+}
+.dt-count { color: var(--text-muted); font-size: 12.5px; margin-left: auto; font-variant-numeric: tabular-nums; }
+.dt-reset {
+  appearance: none; cursor: pointer; font: inherit; font-size: 12.5px;
+  padding: 4px 9px; border-radius: 7px; border: 1px solid var(--border);
+  background: none; color: var(--text-secondary);
+}
+.dt-reset:hover { color: var(--text-primary); border-color: color-mix(in srgb, var(--text-muted) 45%, transparent); }
+
+th.sortable { cursor: pointer; user-select: none; }
+th.sortable:hover { color: var(--text-primary); }
+th.sorted { color: var(--text-primary); }
+.dt-arrow { margin-left: 5px; font-size: 9px; opacity: 0.45; }
+th.sorted .dt-arrow { opacity: 1; color: var(--series-1); }
+
+/* En-tête collant : on garde les intitulés de colonne en vue sur un long tableau. */
+.dt .table-wrap { max-height: 620px; overflow: auto; }
+.dt thead th {
+  position: sticky; top: 0; z-index: 1;
+  background: var(--surface-1);
+  box-shadow: inset 0 -1px 0 var(--border);
+}
+
+.dt-detail > td { background: color-mix(in srgb, var(--text-muted) 6%, transparent); }
+.dt-empty { color: var(--text-muted); text-align: center; padding: 26px 0; }
+.dt-more {
+  appearance: none; cursor: pointer; font: inherit; font-size: 12.5px; width: 100%;
+  margin-top: 10px; padding: 8px; border-radius: 8px;
+  border: 1px dashed var(--border); background: none; color: var(--text-secondary);
+}
+.dt-more:hover { color: var(--text-primary); border-color: color-mix(in srgb, var(--text-muted) 55%, transparent); }
