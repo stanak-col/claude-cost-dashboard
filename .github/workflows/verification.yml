@@ -1,10 +1,9 @@
 # Vérification du code hors Swift (DevKit, 07/12/2026) : syntaxe Python, shell et JavaScript,
 # construction TypeScript des dossiers touchés. Machine GitHub jetable, aucune action tierce.
-# Sur une PR : fichiers changés. Sur main et à la demande : tout le dépôt.
+# Sur une PR : fichiers changés. À la demande (workflow_dispatch) : tout le dépôt. Pas de passage
+# sur main : il n'y arrive que par PR, déjà vérifiée (garde-main).
 name: verification
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 jobs:
