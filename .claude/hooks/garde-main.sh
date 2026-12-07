@@ -5,7 +5,7 @@ cmd=$(python3 -c 'import sys,json;print(json.load(sys.stdin).get("tool_input",{}
 printf '%s' "$cmd" | grep -qE 'git( -C [^ ]+)? push' || exit 0
 br=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
 if printf '%s' "$cmd" | grep -qE '(:| )(refs/heads/)?main( |$)' || { [ "$br" = main ] && ! printf '%s' "$cmd" | grep -qE 'push( -[a-z-]+)* [^ -][^ ]* [^ -]'; }; then
-  echo "Bloqué par la garde de main : jamais d'envoi sur main. Créer une branche, la pousser, puis ouvrir une PR ; Stan fusionne." >&2
+  echo "Bloqué par la garde de main : jamais d'envoi sur main. Créer une branche, la pousser, puis ouvrir une PR ; fusion par la skill fusion-auto ou par Stan." >&2
   exit 2
 fi
 exit 0
