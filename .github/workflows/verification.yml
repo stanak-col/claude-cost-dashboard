@@ -1,0 +1,20 @@
+# Vérification du code hors Swift (DevKit, 07/12/2026) : syntaxe Python, shell et JavaScript,
+# construction TypeScript des dossiers touchés. Machine GitHub jetable, aucune action tierce.
+# Sur une PR : fichiers changés. À la demande (workflow_dispatch) : tout le dépôt. Pas de passage
+# sur main : il n'y arrive que par PR, déjà vérifiée (garde-main).
+name: verification
+on:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  verification:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Récupérer le code
+        run: |
+          git clone -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" src
+          cd src && git fetch -q origin "${{ github.sha }}" 2>/dev/null; git checkout -q "${{ github.sha }}" && git log -1 --format='%h %s'
+      - name: Vérifier
+        working-directory: src
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then bash .github/verifier.sh; else bash .github/verifier.sh --tout; fi
